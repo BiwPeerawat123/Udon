@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหกรรมพืชสวนโลก อุดรธานี 2569</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#1a472a;--primary-light:#2d6a3f;--accent:#c9a227;--accent-light:#e8c547;--dark:#0f1f14;--light:#f8faf7;--white:#fff;--gray:#6b7280;--trans:all 0.4s cubic-bezier(0.4,0,0.2,1)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Noto Sans Thai','Noto Sans SC','Inter',sans-serif;background:var(--light);color:var(--dark);line-height:1.7;overflow-x:hidden}
+
+        /* Navbar */
+        .navbar{position:fixed;top:0;width:100%;z-index:1000;padding:1.2rem 0;transition:var(--trans);background:transparent}
+        .navbar.scrolled{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,0.08);padding:0.8rem 0}
+        .nav-container{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+        .logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:white;font-weight:700;font-size:1.1rem;transition:var(--trans)}
+        .navbar.scrolled .logo{color:var(--primary)}
+        .logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 15px rgba(201,162,39,0.3)}
+        .nav-links{display:flex;gap:2.5rem;align-items:center;list-style:none}
+        .nav-links a{text-decoration:none;color:rgba(255,255,255,0.85);font-weight:500;font-size:0.9rem;transition:var(--trans);position:relative}
+        .navbar.scrolled .nav-links a{color:var(--dark)}
+        .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--accent);transition:var(--trans)}
+        .nav-links a:hover::after{width:100%}
+        .nav-links a:hover{color:var(--accent)}
+        .lang-switcher{display:flex;gap:0.25rem;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:50px;padding:0.3rem;border:1px solid rgba(255,255,255,0.2)}
+        .navbar.scrolled .lang-switcher{background:rgba(26,71,42,0.08);border-color:rgba(26,71,42,0.15)}
+        .lang-btn{border:none;background:transparent;padding:0.5rem 1rem;border-radius:50px;cursor:pointer;font-size:0.8rem;font-weight:600;transition:var(--trans);color:rgba(255,255,255,0.8);font-family:inherit}
+        .navbar.scrolled .lang-btn{color:var(--dark)}
+        .lang-btn:hover{color:var(--accent)}
+        .lang-btn.active{background:var(--accent);color:var(--dark);box-shadow:0 4px 15px rgba(201,162,39,0.4)}
+        .mobile-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:white;transition:var(--trans)}
+        .navbar.scrolled .mobile-toggle{color:var(--primary)}
+
+        /* Hero */
+        .hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:80px}
+        .hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#1a3a17 0%,#2d5a27 50%,#3a7a33 100%)}
+        .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(15,31,20,0.88) 0%,rgba(26,71,42,0.78) 50%,rgba(15,31,20,0.85) 100%)}
+        .hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 2rem;animation:fadeInUp 1.2s ease}
+        .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);padding:0.6rem 1.5rem;border-radius:50px;color:var(--accent-light);font-weight:600;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem}
+        .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;color:white;line-height:1.15;margin-bottom:1.5rem;text-shadow:0 4px 20px rgba(0,0,0,0.3)}
+        .hero h1 span{color:var(--accent-light)}
+        .hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,0.85);margin-bottom:2rem;font-weight:300;max-width:700px;margin-left:auto;margin-right:auto}
+        .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:2.5rem}
+        .hero-meta-item{display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);padding:0.8rem 1.5rem;border-radius:16px;color:white;font-size:0.95rem;font-weight:500}
+        .hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--dark);padding:1rem 2.5rem;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:var(--trans);box-shadow:0 8px 30px rgba(201,162,39,0.35);display:inline-flex;align-items:center;gap:0.5rem}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,162,39,0.45)}
+        .btn-secondary{background:transparent;color:white;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid rgba(255,255,255,0.3);cursor:pointer;transition:var(--trans);display:inline-flex;align-items:center;gap:0.5rem}
+        .btn-secondary:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.5)}
+        .scroll-down{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite;color:rgba(255,255,255,0.6);font-size:2rem;cursor:pointer}
+
+        /* Stats */
+        .stats-section{background:var(--white);padding:4rem 0;margin-top:-4rem;position:relative;z-index:10;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,0.05)}
+        .stats-container{max-width:1280px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+        .stat-item{text-align:center;padding:1.5rem;position:relative}
+        .stat-item:not(:last-child)::after{content:'';position:absolute;right:-1rem;top:20%;bottom:20%;width:1px;background:linear-gradient(to bottom,transparent,#e5e7eb,transparent)}
+        .stat-value{font-size:2.5rem;font-weight:700;color:var(--primary);line-height:1;margin-bottom:0.5rem;font-family:'Inter',sans-serif}
+        .stat-value span{color:var(--accent);font-size:1.5rem}
+        .stat-label{font-size:0.9rem;color:var(--gray);font-weight:500}
+        .stat-unit{font-size:0.8rem;color:var(--gray);margin-top:0.25rem}
+
+        /* Sections */
+        section{padding:6rem 0}
+        .container{max-width:1280px;margin:0 auto;padding:0 2rem}
+        .section-header{text-align:center;margin-bottom:4rem}
+        .section-label{display:inline-block;background:rgba(26,71,42,0.08);color:var(--primary);padding:0.4rem 1.2rem;border-radius:50px;font-size:0.85rem;font-weight:600;letter-spacing:1px;margin-bottom:1rem}
+        .section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--dark);margin-bottom:1rem;line-height:1.2}
+        .section-desc{color:var(--gray);max-width:600px;margin:0 auto;font-size:1.05rem}
+
+        /* About */
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .about-images{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .about-img-main{border-radius:20px;overflow:hidden;height:400px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.15);grid-row:span 2;background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+        .about-img-main img,.about-img-sub img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block}
+        .about-img-main:hover img,.about-img-sub:hover img{transform:scale(1.05)}
+        .about-img-sub{border-radius:16px;overflow:hidden;height:190px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.1);background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+        .about-content h3{font-size:1.8rem;color:var(--primary);margin-bottom:1.5rem;font-weight:700}
+        .about-content p{color:#4b5563;margin-bottom:1.2rem;font-size:1.05rem;line-height:1.8}
+        .about-features{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+        .about-feature{display:flex;align-items:center;gap:0.5rem;background:rgba(26,71,42,0.05);padding:0.6rem 1.2rem;border-radius:50px;font-size:0.9rem;color:var(--primary);font-weight:500}
+
+        /* Gallery */
+        .gallery-section{background:var(--white)}
+        .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .gallery-item{border-radius:20px;overflow:hidden;position:relative;height:300px;box-shadow:0 10px 30px rgba(0,0,0,0.08);cursor:pointer;transition:var(--trans);background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+        .gallery-item:nth-child(1){grid-row:span 2;height:100%}
+        .gallery-item:nth-child(4){grid-column:span 2}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;display:block}
+        .gallery-item:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.15)}
+        .gallery-item:hover img{transform:scale(1.1)}
+        .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 60%);opacity:0;transition:var(--trans);display:flex;align-items:flex-end;padding:1.5rem}
+        .gallery-item:hover .gallery-overlay{opacity:1}
+        .gallery-overlay-text{color:white;font-weight:600;font-size:1.1rem}
+
+        /* Zones */
+        .zones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .zone-card{background:var(--white);border-radius:24px;padding:2.5rem;box-shadow:0 10px 40px rgba(0,0,0,0.06);transition:var(--trans);border:1px solid rgba(0,0,0,0.04);position:relative;overflow:hidden}
+        .zone-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+        .zone-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.12)}
+        .zone-icon{width:60px;height:60px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.5rem;box-shadow:0 8px 20px rgba(26,71,42,0.2)}
+        .zone-card h3{font-size:1.2rem;color:var(--dark);margin-bottom:0.75rem;font-weight:700}
+        .zone-card p{color:var(--gray);font-size:0.95rem;line-height:1.7}
+
+        /* Timeline */
+        .timeline-section{background:linear-gradient(180deg,var(--light) 0%,rgba(26,71,42,0.03) 100%)}
+        .timeline{position:relative;max-width:800px;margin:0 auto}
+        .timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:3px;height:100%;background:linear-gradient(to bottom,var(--primary),var(--accent));border-radius:3px}
+        .timeline-item{display:flex;justify-content:flex-end;padding-right:50%;position:relative;margin-bottom:3rem}
+        .timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:50%}
+        .timeline-content{background:var(--white);padding:2rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.06);max-width:350px;margin:0 2rem;position:relative;border:1px solid rgba(0,0,0,0.04)}
+        .timeline-content::before{content:'';position:absolute;top:50%;width:20px;height:20px;background:var(--accent);border-radius:50%;border:4px solid var(--white);box-shadow:0 0 0 4px var(--primary);transform:translateY(-50%)}
+        .timeline-item:nth-child(odd) .timeline-content::before{right:-62px}
+        .timeline-item:nth-child(even) .timeline-content::before{left:-62px}
+        .timeline-date{display:inline-block;background:rgba(26,71,42,0.08);color:var(--primary);padding:0.4rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;margin-bottom:0.75rem}
+        .timeline-content h3{font-size:1.15rem;color:var(--dark);margin-bottom:0.5rem;font-weight:700}
+        .timeline-content p{color:var(--gray);font-size:0.95rem}
+
+        /* Location */
+        .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .location-map{border-radius:24px;overflow:hidden;height:450px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.12);background:var(--primary)}
+        .location-map iframe{width:100%;height:100%;border:0;display:block}
+        .location-info h3{font-size:1.8rem;color:var(--primary);margin-bottom:1.5rem;font-weight:700}
+        .location-info p{color:#4b5563;margin-bottom:1.5rem;font-size:1.05rem;line-height:1.8}
+        .location-address{background:rgba(26,71,42,0.05);padding:1.2rem 1.5rem;border-radius:16px;margin-bottom:1.5rem;border-left:4px solid var(--primary)}
+        .location-address p{color:var(--dark);font-weight:500;font-size:1rem}
+        .location-tags{display:flex;flex-wrap:wrap;gap:0.75rem}
+        .location-tag{display:flex;align-items:center;gap:0.5rem;background:rgba(26,71,42,0.06);padding:0.7rem 1.2rem;border-radius:12px;font-size:0.9rem;color:var(--primary);font-weight:500;border:1px solid rgba(26,71,42,0.1)}
+
+        /* Visit */
+        .visit-section{background:var(--white)}
+        .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .visit-card{background:var(--light);border-radius:24px;padding:2.5rem;text-align:center;transition:var(--trans);border:1px solid rgba(0,0,0,0.04)}
+        .visit-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.08)}
+        .visit-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;box-shadow:0 10px 25px rgba(26,71,42,0.2)}
+        .visit-card h3{font-size:1.2rem;color:var(--dark);margin-bottom:0.75rem;font-weight:700}
+        .visit-card p{color:var(--gray);font-size:0.95rem;line-height:1.7}
+        .visit-highlight{color:var(--primary);font-weight:700;font-size:1.1rem;margin-top:1rem}
+
+        /* Footer */
+        footer{background:var(--dark);color:white;padding:5rem 0 2rem}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;margin-bottom:3rem}
+        .footer-brand{font-size:1.3rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+        .footer-desc{color:rgba(255,255,255,0.6);font-size:0.95rem;line-height:1.8;margin-bottom:1.5rem}
+        .footer-social{display:flex;gap:1rem}
+        .footer-social a{width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:var(--trans);font-size:1.1rem}
+        .footer-social a:hover{background:var(--accent);color:var(--dark);transform:translateY(-3px)}
+        .footer-title{font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;color:white}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:0.75rem}
+        .footer-links a{color:rgba(255,255,255,0.6);text-decoration:none;transition:var(--trans);font-size:0.95rem}
+        .footer-links a:hover{color:var(--accent);padding-left:5px}
+        .footer-contact p{color:rgba(255,255,255,0.6);font-size:0.95rem;margin-bottom:0.75rem;display:flex;align-items:flex-start;gap:0.75rem}
+        .footer-contact p span{font-size:1.1rem}
+        .footer-divider{height:1px;background:rgba(255,255,255,0.1);margin-bottom:2rem}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+        .footer-copy{color:rgba(255,255,255,0.5);font-size:0.85rem}
+
+        /* Mobile Menu */
+        .mobile-menu{position:fixed;inset:0;z-index:999;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform 0.4s ease}
+        .mobile-menu.open{transform:translateX(0)}
+        .mobile-menu a{color:white;text-decoration:none;font-size:1.5rem;font-weight:600}
+        .mobile-menu-close{position:absolute;top:2rem;right:2rem;background:none;border:none;color:white;font-size:2rem;cursor:pointer}
+        .mobile-menu .lang-switcher{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2)}
+        .mobile-menu .lang-btn{color:white;font-size:1rem}
+        .mobile-menu .lang-btn.active{background:var(--accent);color:var(--dark)}
+
+        /* Animations */
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-15px)}60%{transform:translateX(-50%) translateY(-8px)}}
+        .reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.4,0,0.2,1)}
+        .reveal.active{opacity:1;transform:translateY(0)}
+
+        /* Responsive */
+        @media(max-width:1024px){
+            .about-grid,.location-grid{grid-template-columns:1fr;gap:3rem}
+            .about-images{order:-1}
+            .zones-grid{grid-template-columns:repeat(2,1fr)}
+            .footer-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none}
+            .mobile-toggle{display:block}
+            .stats-container{grid-template-columns:repeat(2,1fr)}
+            .stat-item:nth-child(2)::after{display:none}
+            .stat-item::after{display:none}
+            .gallery-grid{grid-template-columns:1fr}
+            .gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-row:auto;grid-column:auto;height:250px}
+            .zones-grid{grid-template-columns:1fr}
+            .timeline::before{left:20px}
+            .timeline-item,.timeline-item:nth-child(even){justify-content:flex-start;padding:0 0 0 50px}
+            .timeline-content::before,.timeline-item:nth-child(odd) .timeline-content::before,.timeline-item:nth-child(even) .timeline-content::before{left:-42px;right:auto}
+            .visit-grid{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr;gap:2rem}
+            .footer-bottom{flex-direction:column;text-align:center}
+            .hero-meta{flex-direction:column;align-items:center}
+            .hero-buttons{flex-direction:column;align-items:center}
+            .btn-primary,.btn-secondary{width:100%;max-width:300px;justify-content:center}
+            .location-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .about-images{grid-template-columns:1fr}
+            .about-img-main{grid-row:auto;height:250px}
+            .stat-value{font-size:2rem}
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+        <a href="#home" onclick="toggleMobileMenu()" data-lang-key="navHome">หน้าแรก</a>
+        <a href="#about" onclick="toggleMobileMenu()" data-lang-key="navAbout">เกี่ยวกับงาน</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" data-lang-key="navGallery">แกลเลอรี่</a>
+        <a href="#zones" onclick="toggleMobileMenu()" data-lang-key="navZones">โซนนิทรรศการ</a>
+        <a href="#visit" onclick="toggleMobileMenu()" data-lang-key="navVisit">ข้อมูลการเยี่ยมชม</a>
+        <a href="#contact" onclick="toggleMobileMenu()" data-lang-key="navContact">ติดต่อ</a>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLang('th');toggleMobileMenu()" data-lang="th">ไทย</button>
+            <button class="lang-btn" onclick="switchLang('en');toggleMobileMenu()" data-lang="en">English</button>
+            <button class="lang-btn" onclick="switchLang('zh');toggleMobileMenu()" data-lang="zh">中文</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span data-lang-key="siteName">มหกรรมพืชสวนโลก อุดรธานี 2569</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" data-lang-key="navHome">หน้าแรก</a></li>
+                <li><a href="#about" data-lang-key="navAbout">เกี่ยวกับงาน</a></li>
+                <li><a href="#gallery" data-lang-key="navGallery">แกลเลอรี่</a></li>
+                <li><a href="#zones" data-lang-key="navZones">โซนนิทรรศการ</a></li>
+                <li><a href="#visit" data-lang-key="navVisit">ข้อมูลการเยี่ยมชม</a></li>
+                <li><a href="#contact" data-lang-key="navContact">ติดต่อ</a></li>
+            </ul>
+            <div class="lang-switcher desktop-lang">
+                <button class="lang-btn active" onclick="switchLang('th')" data-lang="th">ไทย</button>
+                <button class="lang-btn" onclick="switchLang('en')" data-lang="en">English</button>
+                <button class="lang-btn" onclick="switchLang('zh')" data-lang="zh">中文</button>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🌱 AIPH Category B International Horticultural Expo</div>
+            <h1 data-lang-key="heroTitle">มหกรรมพืชสวนโลก<br><span>อุดรธานี 2569</span></h1>
+            <p class="hero-subtitle" data-lang-key="heroSubtitle">Diversity of Life: Connecting People, Water and Plants for Sustainable Living</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">📅 <span data-lang-key="heroDate">1 พฤศจิกายน 2569 – 14 มีนาคม 2570</span></div>
+                <div class="hero-meta-item">📍 <span data-lang-key="heroLocation">พื้นที่ชุ่มน้ำหนองแด จังหวัดอุดรธานี</span></div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#about" class="btn-primary" data-lang-key="heroCta">สำรวจงาน →</a>
+                <a href="#gallery" class="btn-secondary" data-lang-key="heroCtaSecondary">ดูแกลเลอรี่</a>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">↓</div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section" id="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-value" data-count="165">0</div>
+                <div class="stat-label" data-lang-key="statAreaLabel">พื้นที่จัดงาน</div>
+                <div class="stat-unit" data-lang-key="statAreaUnit">เฮกตาร์</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" data-count="134">0</div>
+                <div class="stat-label" data-lang-key="statDaysLabel">ระยะเวลา</div>
+                <div class="stat-unit" data-lang-key="statDaysUnit">วัน</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" data-count="3.6" data-decimal="1">0</div>
+                <div class="stat-label" data-lang-key="statVisitorsLabel">ผู้เยี่ยมชมคาดการณ์</div>
+                <div class="stat-unit" data-lang-key="statVisitorsUnit">ล้านคน</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value"><span data-lang-key="statCountriesValue">20+</span></div>
+                <div class="stat-label" data-lang-key="statCountriesLabel">ประเทศเข้าร่วม</div>
+                <div class="stat-unit" data-lang-key="statCountriesUnit">ประเทศ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="reveal" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="aboutSubtitle">About the Expo</div>
+                <h2 class="section-title" data-lang-key="aboutTitle">เกี่ยวกับงาน</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p data-lang-key="aboutP1">มหกรรมพืชสวนโลก อุดรธานี 2569 เป็นงานแสดงพืชสวนระดับนานาชาติครั้งแรกในกลุ่มประเทศลุ่มน้ำโขง (GMS) จัดขึ้นภายใต้แนวคิด "ความหลากหลายของชีวิต: เชื่อมโยงผู้คน น้ำ และพืช สู่การดำรงชีวิตที่ยั่งยืน" ได้รับการรับรองจากสมาคมพืชสวนนานาชาติ (AIPH) ประเภท B</p>
+                    <p data-lang-key="aboutP2">พื้นที่จัดงานกว่า 1,030 ไร่ (165 เฮกตาร์) บริเวณพื้นที่ชุ่มน้ำหนองแด ตำบลกุดสระ อำเภอเมืองอุดรธานี ห่างจากตัวเมืองเพียง 9.6 กิโลเมตร และห่างจากสนามบินนานาชาติอุดรธานีเพียง 15 นาที</p>
+                    <p data-lang-key="aboutP3">งานนี้มุ่งสู่เป้าหมายการพัฒนาที่ยั่งยืนของสหประชาชาติ (UNSDGs) โดยเน้นการแลกเปลี่ยนความรู้และนวัตกรรมด้านพืชสวน ส่งเสริมการท่องเที่ยว และกระจายรายได้สู่ภาคตะวันออกเฉียงเหนือ</p>
+                    <div class="about-features">
+                        <div class="about-feature">🌿 BCG Economy</div>
+                        <div class="about-feature">💧 Wetland Conservation</div>
+                        <div class="about-feature">🌱 Smart Farming</div>
+                        <div class="about-feature">♻️ Circular Economy</div>
+                    </div>
+                </div>
+                <div class="about-images">
+                    <div class="about-img-main">
+                        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400&q=60" alt="Nature" width="400" height="400" loading="lazy">
+                    </div>
+                    <div class="about-img-sub">
+                        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&q=60" alt="Forest" width="400" height="190" loading="lazy">
+                    </div>
+                    <div class="about-img-sub">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=60" alt="Garden" width="400" height="190" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section reveal" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="gallerySubtitle">Gallery</div>
+                <h2 class="section-title" data-lang-key="galleryTitle">แกลเลอรี่ภาพ</h2>
+                <p class="section-desc" data-lang-key="galleryDesc">บรรยากาศและความงดงามของพื้นที่จัดงาน พืชสวนนานาชาติ และสถาปัตยกรรมที่ผสมผสานธรรมชาติเข้าด้วยกัน</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://sikkimtourism.org/wp-content/uploads/2023/11/Sikkim-International-Flower-Festival.jpg" alt="Flowers" width="400" height="600" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">🌸International Flower Exhibition </div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=60" alt="Forest" width="400" height="300" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">🌳 Natural Forest Reserve</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=60" alt="Wetland" width="400" height="300" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">💧 Nong Dae Wetland</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&q=60" alt="Expo" width="600" height="300" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">🏛️ Horticultural Architecture</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cheekwood.org/wp-content/uploads/CaitlinHarris_Cheekwood_Summer_CheekwoodSociety.jpg" alt="Garden" width="400" height="300" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">🌺 Botanical Garden</div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?w=400&q=60" alt="Lotus" width="400" height="300" loading="lazy">
+                    <div class="gallery-overlay"><div class="gallery-overlay-text">🪷 Thai Lotus & Water Plants</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zones -->
+    <section class="reveal" id="zones">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="zonesSubtitle">Exhibition Zones</div>
+                <h2 class="section-title" data-lang-key="zonesTitle">โซนนิทรรศการ</h2>
+                <p class="section-desc" data-lang-key="zonesDesc">พื้นที่จัดแสดงแบ่งออกเป็น 6 โซนหลัก ครอบคลุมสวนกลางแจ้ง นิทรรศการในร่ม และเวทีวัฒนธรรม</p>
+            </div>
+            <div class="zones-grid">
+                <div class="zone-card">
+                    <div class="zone-icon">🌺</div>
+                    <h3 data-lang-key="zone1Title">สวนตามแนวคิดหลัก</h3>
+                    <p data-lang-key="zone1Desc">Theme Gardens — สวนที่สะท้อนแนวคิด "ความหลากหลายของชีวิต" ผสมผสานภูมิทัศน์ไทยและสากล</p>
+                </div>
+                <div class="zone-card">
+                    <div class="zone-icon">🌍</div>
+                    <h3 data-lang-key="zone2Title">สวนนานาชาติกลางแจ้ง</h3>
+                    <p data-lang-key="zone2Desc">Outdoor International Gardens — พื้นที่จัดแสดงของประเทศต่างๆ กว่า 20 ประเทศ พื้นที่โซนละ 200-500 ตร.ม.</p>
+                </div>
+                <div class="zone-card">
+                    <div class="zone-icon">🌴</div>
+                    <h3 data-lang-key="zone3Title">สวนไทยโทรอปิคอล</h3>
+                    <p data-lang-key="zone3Desc">Thai Tropical Gardens — แสดงศักยภาพพืชสวนไทย พืชสมุนไพร และความหลากหลายทางชีวภาพของพื้นที่ชุ่มน้ำ</p>
+                </div>
+                <div class="zone-card">
+                    <div class="zone-icon">🏢</div>
+                    <h3 data-lang-key="zone4Title">สวนของภาคีเอกชน</h3>
+                    <p data-lang-key="zone4Desc">Corporate Gardens — นิทรรศการจากภาคีเครือข่ายธุรกิจและองค์กรที่สนับสนุนการพัฒนาอย่างยั่งยืน</p>
+                </div>
+                <div class="zone-card">
+                    <div class="zone-icon">🎭</div>
+                    <h3 data-lang-key="zone5Title">พื้นที่กิจกรรม</h3>
+                    <p data-lang-key="zone5Desc">Activity Area — เวทีการแสดง กิจกรรมเวิร์คชอป การประกวด และงานเลี้ยงรับรองระดับนานาชาติ</p>
+                </div>
+                <div class="zone-card">
+                    <div class="zone-icon">🔬</div>
+                    <h3 data-lang-key="zone6Title">นิทรรศการในร่ม</h3>
+                    <p data-lang-key="zone6Desc">Indoor Exhibition — นิทรรศการนวัตกรรมเทคโนโลยี พืชเรือนกระจก การเกษตรอัจฉริยะ และเศรษฐกิจ BCG</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="timelineSubtitle">Timeline</div>
+                <h2 class="section-title" data-lang-key="timelineTitle">กำหนดการสำคัญ</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-lang-key="phase1Title">กลางปี 2569</div>
+                        <h3 data-lang-key="phase1Desc">มอบพื้นที่สวนกลางแจ้งและพื้นที่ในร่มให้ผู้เข้าร่วม เริ่มก่อสร้าง</h3>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-lang-key="phase2Title">1 กันยายน 2569</div>
+                        <h3 data-lang-key="phase2Desc">เปิดให้เข้าพื้นที่นิทรรศการในร่ม ติดตั้งระบบไฟฟ้า น้ำ และ ICT</h3>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-lang-key="phase3Title">20 ตุลาคม 2569</div>
+                        <h3 data-lang-key="phase3Desc">นิทรรศการต้องเสร็จสมบูรณ์ พร้อมตรวจสอบความปลอดภัย</h3>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-lang-key="phase4Title">1 พฤศจิกายน 2569</div>
+                        <h3 data-lang-key="phase4Desc">พิธีเปิดงานอย่างเป็นทางการ เปิดให้ประชาชนเข้าชม</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="reveal" id="location">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="locationSubtitle">Venue</div>
+                <h2 class="section-title" data-lang-key="locationTitle">สถานที่จัดงาน</h2>
+            </div>
+            <div class="location-grid">
+                <div class="location-map">
+                    <iframe src="https://maps.google.com/maps?q=Nong+Dae+Wetland,Udon+Thani,Thailand&z=14&output=embed" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <h3 data-lang-key="locationName">พื้นที่ชุ่มน้ำหนองแด</h3>
+                    <p data-lang-key="locationDesc">พื้นที่ชุ่มน้ำหนองแดเป็นพื้นที่ธรรมชาติที่สำคัญของภาคตะวันออกเฉียงเหนือ มีความหลากหลายทางชีวภาพสูง เป็นที่อยู่อาศัยของสัตว์น้ำ นกอพยพ และพืชพันธุ์พื้นเมือง มีบทบาทสำคัญในการกักเก็บน้ำและป้องกันน้ำท่วม</p>
+                    <div class="location-address">
+                        <p data-lang-key="locationAddress">📍 พื้นที่ชุ่มน้ำหนองแด ตำบลกุดสระ อำเภอเมืองอุดรธานี จังหวัดอุดรธานี 41000</p>
+                    </div>
+                    <div class="location-tags">
+                        <div class="location-tag">🚗 <span data-lang-key="locationDistance1">ห่างจากตัวเมืองอุดรธานี 9.6 กม.</span></div>
+                        <div class="location-tag">✈️ <span data-lang-key="locationDistance2">ห่างจากสนามบินนานาชาติอุดรธานี 15 นาที</span></div>
+                        <div class="location-tag">🚆 <span data-lang-key="locationDistance3">ห่างจากสถานีรถไฟอุดรธานี 15 นาที</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit-section reveal" id="visit">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" data-lang-key="visitSubtitle">Visitor Info</div>
+                <h2 class="section-title" data-lang-key="visitTitle">ข้อมูลการเยี่ยมชม</h2>
+            </div>
+            <div class="visit-grid">
+                <div class="visit-card">
+                    <div class="visit-icon">🎫</div>
+                    <h3 data-lang-key="visitTicket">ตั๋วเข้าชม</h3>
+                    <p data-lang-key="visitTicketDesc">ราคาตั๋วจะประกาศให้ทราบก่อนงานเริ่ม ผู้เข้าร่วมประเทศต่างๆ ได้รับส่วนลดตั๋ว</p>
+                    <div class="visit-highlight" data-lang-key="visitDuration">1 พ.ย. 2569 – 14 มี.ค. 2570</div>
+                </div>
+                <div class="visit-card">
+                    <div class="visit-icon">🚗</div>
+                    <h3 data-lang-key="visitTransport">การเดินทาง</h3>
+                    <p data-lang-key="visitTransportDesc">รถยนต์ส่วนบุคคล / รถโดยสารประจำทาง / รถไฟ / เครื่องบิน สู่สนามบินอุดรธานี</p>
+                    <div class="visit-highlight" data-lang-key="visitOpen">เปิดให้เข้าชมทุกวัน</div>
+                </div>
+                <div class="visit-card">
+                    <div class="visit-icon">🏨</div>
+                    <h3 data-lang-key="visitAccommodation">ที่พัก</h3>
+                    <p data-lang-key="visitAccommodationDesc">โรงแรมและที่พักในอุดรธานีและบริเวณใกล้เคียง รองรับนักท่องเที่ยวกว่า 4.9 ล้านคนต่อปี</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🌿 <span data-lang-key="siteName">มหกรรมพืชสวนโลก อุดรธานี 2569</span></div>
+                    <p class="footer-desc" data-lang-key="footerAbout">มหกรรมพืชสวนโลก อุดรธานี 2569 เป็นเวทีระดับโลกที่เชื่อมโยงธรรมชาติ วัฒนธรรม และนวัตกรรม สู่การพัฒนาที่ยั่งยืน</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-title" data-lang-key="footerLinks">ลิงก์ด่วน</div>
+                    <ul class="footer-links">
+                        <li><a href="#about" data-lang-key="footerLink1">เกี่ยวกับงาน</a></li>
+                        <li><a href="#zones" data-lang-key="footerLink2">โซนนิทรรศการ</a></li>
+                        <li><a href="#gallery" data-lang-key="footerLink3">แกลเลอรี่</a></li>
+                        <li><a href="#contact" data-lang-key="footerLink4">ติดต่อสอบถาม</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-title" data-lang-key="footerContact">ติดต่อเรา</div>
+                    <div class="footer-contact">
+                        <p><span>📍</span><span data-lang-key="footerAddress">สำนักงานมหกรรมพืชสวนโลก กรมวิชาการเกษตร ถนนพหลโยธิน จตุจักร กรุงเทพฯ 10900</span></p>
+                        <p><span>📞</span><span data-lang-key="footerPhone">โทร: +66 (0)2 579 6162</span></p>
+                        <p><span>✉️</span><span data-lang-key="footerEmail">อีเมล: interudonexpo2026@gmail.com</span></p>
+                        <p><span>🌐</span><span data-lang-key="footerWeb">เว็บไซต์: udonthaniexpo2026.com</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div class="footer-copy" data-lang-key="footerCopy">© 2026 Udon Thani International Horticultural Expo. All Rights Reserved.</div>
+                <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;">AIPH Category B International Horticultural Expo</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== INLINE TRANSLATIONS (NO EXTERNAL FETCH) =====
+        const translations = {
+            th: {
+                siteName: "มหกรรมพืชสวนโลก อุดรธานี 2569",
+                navHome: "หน้าแรก", navAbout: "เกี่ยวกับงาน", navGallery: "แกลเลอรี่", navZones: "โซนนิทรรศการ", navVisit: "ข้อมูลการเยี่ยมชม", navContact: "ติดต่อ",
+                heroTitle: "มหกรรมพืชสวนโลก<br><span>อุดรธานี 2569</span>",
+                heroSubtitle: "Diversity of Life: Connecting People, Water and Plants for Sustainable Living",
+                heroDate: "1 พฤศจิกายน 2569 – 14 มีนาคม 2570",
+                heroLocation: "พื้นที่ชุ่มน้ำหนองแด จังหวัดอุดรธานี",
+                heroCta: "สำรวจงาน →", heroCtaSecondary: "ดูแกลเลอรี่",
+                statAreaLabel: "พื้นที่จัดงาน", statAreaUnit: "เฮกตาร์",
+                statDaysLabel: "ระยะเวลา", statDaysUnit: "วัน",
+                statVisitorsLabel: "ผู้เยี่ยมชมคาดการณ์", statVisitorsUnit: "ล้านคน",
+                statCountriesLabel: "ประเทศเข้าร่วม", statCountriesValue: "20+", statCountriesUnit: "ประเทศ",
+                aboutTitle: "เกี่ยวกับงาน", aboutSubtitle: "About the Expo",
+                aboutP1: "มหกรรมพืชสวนโลก อุดรธานี 2569 เป็นงานแสดงพืชสวนระดับนานาชาติครั้งแรกในกลุ่มประเทศลุ่มน้ำโขง (GMS) จัดขึ้นภายใต้แนวคิด \"ความหลากหลายของชีวิต: เชื่อมโยงผู้คน น้ำ และพืช สู่การดำรงชีวิตที่ยั่งยืน\" ได้รับการรับรองจากสมาคมพืชสวนนานาชาติ (AIPH) ประเภท B",
+                aboutP2: "พื้นที่จัดงานกว่า 1,030 ไร่ (165 เฮกตาร์) บริเวณพื้นที่ชุ่มน้ำหนองแด ตำบลกุดสระ อำเภอเมืองอุดรธานี ห่างจากตัวเมืองเพียง 9.6 กิโลเมตร และห่างจากสนามบินนานาชาติอุดรธานีเพียง 15 นาที",
+                aboutP3: "งานนี้มุ่งสู่เป้าหมายการพัฒนาที่ยั่งยืนของสหประชาชาติ (UNSDGs) โดยเน้นการแลกเปลี่ยนความรู้และนวัตกรรมด้านพืชสวน ส่งเสริมการท่องเที่ยว และกระจายรายได้สู่ภาคตะวันออกเฉียงเหนือ",
+                galleryTitle: "แกลเลอรี่ภาพ", gallerySubtitle: "Gallery",
+                galleryDesc: "บรรยากาศและความงดงามของพื้นที่จัดงาน พืชสวนนานาชาติ และสถาปัตยกรรมที่ผสมผสานธรรมชาติเข้าด้วยกัน",
+                zonesTitle: "โซนนิทรรศการ", zonesSubtitle: "Exhibition Zones",
+                zonesDesc: "พื้นที่จัดแสดงแบ่งออกเป็น 6 โซนหลัก ครอบคลุมสวนกลางแจ้ง นิทรรศการในร่ม และเวทีวัฒนธรรม",
+                zone1Title: "สวนตามแนวคิดหลัก", zone1Desc: "Theme Gardens — สวนที่สะท้อนแนวคิด \"ความหลากหลายของชีวิต\" ผสมผสานภูมิทัศน์ไทยและสากล",
+                zone2Title: "สวนนานาชาติกลางแจ้ง", zone2Desc: "Outdoor International Gardens — พื้นที่จัดแสดงของประเทศต่างๆ กว่า 20 ประเทศ พื้นที่โซนละ 200-500 ตร.ม.",
+                zone3Title: "สวนไทยโทรอปิคอล", zone3Desc: "Thai Tropical Gardens — แสดงศักยภาพพืชสวนไทย พืชสมุนไพร และความหลากหลายทางชีวภาพของพื้นที่ชุ่มน้ำ",
+                zone4Title: "สวนของภาคีเอกชน", zone4Desc: "Corporate Gardens — นิทรรศการจากภาคีเครือข่ายธุรกิจและองค์กรที่สนับสนุนการพัฒนาอย่างยั่งยืน",
+                zone5Title: "พื้นที่กิจกรรม", zone5Desc: "Activity Area — เวทีการแสดง กิจกรรมเวิร์คชอป การประกวด และงานเลี้ยงรับรองระดับนานาชาติ",
+                zone6Title: "นิทรรศการในร่ม", zone6Desc: "Indoor Exhibition — นิทรรศการนวัตกรรมเทคโนโลยี พืชเรือนกระจก การเกษตรอัจฉริยะ และเศรษฐกิจ BCG",
+                timelineTitle: "กำหนดการสำคัญ", timelineSubtitle: "Timeline",
+                phase1Title: "กลางปี 2569", phase1Desc: "มอบพื้นที่สวนกลางแจ้งและพื้นที่ในร่มให้ผู้เข้าร่วม เริ่มก่อสร้าง",
+                phase2Title: "1 กันยายน 2569", phase2Desc: "เปิดให้เข้าพื้นที่นิทรรศการในร่ม ติดตั้งระบบไฟฟ้า น้ำ และ ICT",
+                phase3Title: "20 ตุลาคม 2569", phase3Desc: "นิทรรศการต้องเสร็จสมบูรณ์ พร้อมตรวจสอบความปลอดภัย",
+                phase4Title: "1 พฤศจิกายน 2569", phase4Desc: "พิธีเปิดงานอย่างเป็นทางการ เปิดให้ประชาชนเข้าชม",
+                locationTitle: "สถานที่จัดงาน", locationSubtitle: "Venue",
+                locationName: "พื้นที่ชุ่มน้ำหนองแด",
+                locationDesc: "พื้นที่ชุ่มน้ำหนองแดเป็นพื้นที่ธรรมชาติที่สำคัญของภาคตะวันออกเฉียงเหนือ มีความหลากหลายทางชีวภาพสูง เป็นที่อยู่อาศัยของสัตว์น้ำ นกอพยพ และพืชพันธุ์พื้นเมือง มีบทบาทสำคัญในการกักเก็บน้ำและป้องกันน้ำท่วม",
+                locationAddress: "📍 พื้นที่ชุ่มน้ำหนองแด ตำบลกุดสระ อำเภอเมืองอุดรธานี จังหวัดอุดรธานี 41000",
+                locationDistance1: "ห่างจากตัวเมืองอุดรธานี 9.6 กม.",
+                locationDistance2: "ห่างจากสนามบินนานาชาติอุดรธานี 15 นาที",
+                locationDistance3: "ห่างจากสถานีรถไฟอุดรธานี 15 นาที",
+                visitTitle: "ข้อมูลการเยี่ยมชม", visitSubtitle: "Visitor Info",
+                visitOpen: "เปิดให้เข้าชมทุกวัน", visitDuration: "1 พ.ย. 2569 – 14 มี.ค. 2570",
+                visitTicket: "ตั๋วเข้าชม", visitTicketDesc: "ราคาตั๋วจะประกาศให้ทราบก่อนงานเริ่ม ผู้เข้าร่วมประเทศต่างๆ ได้รับส่วนลดตั๋ว",
+                visitTransport: "การเดินทาง", visitTransportDesc: "รถยนต์ส่วนบุคคล / รถโดยสารประจำทาง / รถไฟ / เครื่องบิน สู่สนามบินอุดรธานี",
+                visitAccommodation: "ที่พัก", visitAccommodationDesc: "โรงแรมและที่พักในอุดรธานีและบริเวณใกล้เคียง รองรับนักท่องเที่ยวกว่า 4.9 ล้านคนต่อปี",
+                footerAbout: "มหกรรมพืชสวนโลก อุดรธานี 2569 เป็นเวทีระดับโลกที่เชื่อมโยงธรรมชาติ วัฒนธรรม และนวัตกรรม สู่การพัฒนาที่ยั่งยืน",
+                footerLinks: "ลิงก์ด่วน", footerLink1: "เกี่ยวกับงาน", footerLink2: "โซนนิทรรศการ", footerLink3: "แกลเลอรี่", footerLink4: "ติดต่อสอบถาม",
+                footerContact: "ติดต่อเรา",
+                footerAddress: "สำนักงานมหกรรมพืชสวนโลก กรมวิชาการเกษตร ถนนพหลโยธิน จตุจักร กรุงเทพฯ 10900",
+                footerPhone: "โทร: +66 (0)2 579 6162", footerEmail: "อีเมล: interudonexpo2026@gmail.com",
+                footerWeb: "เว็บไซต์: udonthaniexpo2026.com",
+                footerCopy: "© 2026 Udon Thani International Horticultural Expo. All Rights Reserved."
+            },
+            en: {
+                siteName: "Udon Thani Horticultural Expo 2026",
+                navHome: "Home", navAbout: "About", navGallery: "Gallery", navZones: "Zones", navVisit: "Visit", navContact: "Contact",
+                heroTitle: "Udon Thani<br><span>International Horticultural Expo 2026</span>",
+                heroSubtitle: "Diversity of Life: Connecting People, Water and Plants for Sustainable Living",
+                heroDate: "November 1, 2026 – March 14, 2027",
+                heroLocation: "Nong Dae Wetland, Udon Thani Province",
+                heroCta: "Explore Expo →", heroCtaSecondary: "View Gallery",
+                statAreaLabel: "Expo Area", statAreaUnit: "Hectares",
+                statDaysLabel: "Duration", statDaysUnit: "Days",
+                statVisitorsLabel: "Expected Visitors", statVisitorsUnit: "Million",
+                statCountriesLabel: "Participating Countries", statCountriesValue: "20+", statCountriesUnit: "Countries",
+                aboutTitle: "About the Expo", aboutSubtitle: "About the Expo",
+                aboutP1: "The Udon Thani International Horticultural Expo 2026 is the first international horticultural expo in the Greater Mekong Subregion (GMS), held under the theme \"Diversity of Life: Connecting People, Water and Plants for Sustainable Living.\" Approved by the International Association of Horticultural Producers (AIPH) as a Category B Expo.",
+                aboutP2: "The exhibition site covers over 1,030 rai (165 hectares) at Nong Dae Wetland, Kut Sa Subdistrict, Mueang Udon Thani District. Located just 9.6 km from the city center and only 15 minutes from Udon Thani International Airport.",
+                aboutP3: "The expo aligns with the United Nations Sustainable Development Goals (UNSDGs), focusing on knowledge exchange, horticultural innovation, tourism promotion, and income distribution to the Northeastern region of Thailand.",
+                galleryTitle: "Gallery", gallerySubtitle: "Gallery",
+                galleryDesc: "Atmosphere and beauty of the venue, international botanical gardens, and architecture that blends nature harmoniously.",
+                zonesTitle: "Exhibition Zones", zonesSubtitle: "Exhibition Zones",
+                zonesDesc: "The exhibition area is divided into 6 main zones covering outdoor gardens, indoor exhibitions, and cultural stages.",
+                zone1Title: "Theme Gardens", zone1Desc: "Gardens reflecting the \"Diversity of Life\" concept, blending Thai and international landscape designs.",
+                zone2Title: "Outdoor International Gardens", zone2Desc: "Display areas for over 20 participating countries, each with 200-500 sq.m. of exhibition space.",
+                zone3Title: "Thai Tropical Gardens", zone3Desc: "Showcasing Thai horticultural potential, medicinal plants, and biodiversity of the wetland area.",
+                zone4Title: "Corporate Gardens", zone4Desc: "Exhibitions from business partners and organizations supporting sustainable development.",
+                zone5Title: "Activity Area", zone5Desc: "Performance stages, workshops, competitions, and international receptions.",
+                zone6Title: "Indoor Exhibition", zone6Desc: "Innovation and technology exhibitions, greenhouse plants, smart farming, and BCG economy models.",
+                timelineTitle: "Important Dates", timelineSubtitle: "Timeline",
+                phase1Title: "Mid-2026", phase1Desc: "Handover of outdoor garden and indoor exhibition areas to participants. Construction begins.",
+                phase2Title: "September 1, 2026", phase2Desc: "Indoor exhibition areas accessible. Installation of electricity, water, and ICT systems.",
+                phase3Title: "October 20, 2026", phase3Desc: "Exhibitions must be completed. Safety inspections conducted.",
+                phase4Title: "November 1, 2026", phase4Desc: "Official opening ceremony. Open to the public for 134 days.",
+                locationTitle: "Venue Location", locationSubtitle: "Venue",
+                locationName: "Nong Dae Wetland Area",
+                locationDesc: "Nong Dae Wetland is a significant natural area in Northeastern Thailand with high biodiversity. It serves as a habitat for aquatic species, migratory birds, and native flora, playing a vital role in water retention and flood prevention.",
+                locationAddress: "📍 Nong Dae Wetland, Kut Sa Subdistrict, Mueang District, Udon Thani Province 41000, Thailand",
+                locationDistance1: "9.6 km from Udon Thani city center",
+                locationDistance2: "15 minutes from Udon Thani International Airport",
+                locationDistance3: "15 minutes from Udon Thani Railway Station",
+                visitTitle: "Visitor Information", visitSubtitle: "Visitor Info",
+                visitOpen: "Open Daily", visitDuration: "Nov 1, 2026 – Mar 14, 2027",
+                visitTicket: "Tickets", visitTicketDesc: "Ticket prices will be announced before the event. International participants receive ticket discounts.",
+                visitTransport: "Transportation", visitTransportDesc: "Private car / Public bus / Train / Flight to Udon Thani International Airport",
+                visitAccommodation: "Accommodation", visitAccommodationDesc: "Hotels and accommodations in Udon Thani and nearby areas, serving over 4.9 million tourists annually.",
+                footerAbout: "The Udon Thani International Horticultural Expo 2026 is a global platform connecting nature, culture, and innovation for sustainable development.",
+                footerLinks: "Quick Links", footerLink1: "About Expo", footerLink2: "Exhibition Zones", footerLink3: "Gallery", footerLink4: "Contact Us",
+                footerContact: "Contact Us",
+                footerAddress: "Office of International Horticultural Expo, Department of Agriculture, Phahonyothin Road, Chatuchak, Bangkok 10900, Thailand",
+                footerPhone: "Tel: +66 (0)2 579 6162", footerEmail: "Email: interudonexpo2026@gmail.com",
+                footerWeb: "Website: udonthaniexpo2026.com",
+                footerCopy: "© 2026 Udon Thani International Horticultural Expo. All Rights Reserved."
+            },
+            zh: {
+                siteName: "乌隆他尼国际园艺博览会 2026",
+                navHome: "首页", navAbout: "关于博览会", navGallery: "画廊", navZones: "展览区域", navVisit: "参观信息", navContact: "联系我们",
+                heroTitle: "乌隆他尼<br><span>国际园艺博览会 2026</span>",
+                heroSubtitle: "生命的多样性：连接人、水与植物，共创可持续生活",
+                heroDate: "2026年11月1日 – 2027年3月14日",
+                heroLocation: "泰国乌隆他尼府 农登湿地",
+                heroCta: "探索博览会 →", heroCtaSecondary: "查看画廊",
+                statAreaLabel: "展览面积", statAreaUnit: "公顷",
+                statDaysLabel: "展期", statDaysUnit: "天",
+                statVisitorsLabel: "预计参观人数", statVisitorsUnit: "百万人",
+                statCountriesLabel: "参展国家", statCountriesValue: "20+", statCountriesUnit: "个国家",
+                aboutTitle: "关于博览会", aboutSubtitle: "About the Expo",
+                aboutP1: "2026年乌隆他尼国际园艺博览会是大湄公河次区域（GMS）首次举办的国际园艺博览会，主题为\"生命的多样性：连接人、水与植物，共创可持续生活\"。获得国际园艺生产者协会（AIPH）B类认证。",
+                aboutP2: "展览场地位于乌隆他尼府孟县古萨区农登湿地，占地1,030莱（165公顷），距市中心仅9.6公里，距乌隆他尼国际机场仅15分钟车程。",
+                aboutP3: "博览会契合联合国可持续发展目标（UNSDGs），专注于园艺知识交流、创新推广、旅游发展和收入分配，促进泰国东北部地区经济繁荣。",
+                galleryTitle: "图片画廊", gallerySubtitle: "Gallery",
+                galleryDesc: "展览场地的氛围与美景、国际植物园以及与自然和谐融合的建筑。",
+                zonesTitle: "展览区域", zonesSubtitle: "Exhibition Zones",
+                zonesDesc: "展览区分为6个主要区域，涵盖户外花园、室内展览和文化舞台。",
+                zone1Title: "主题花园", zone1Desc: "反映\"生命多样性\"主题的花园，融合泰国与国际景观设计。",
+                zone2Title: "国际户外花园", zone2Desc: "20多个参展国家的展示区，每个国家200-500平方米的展览空间。",
+                zone3Title: "泰国热带花园", zone3Desc: "展示泰国园艺潜力、药用植物和湿地生物多样性。",
+                zone4Title: "企业花园", zone4Desc: "商业合作伙伴和支持可持续发展的组织的展览。",
+                zone5Title: "活动区域", zone5Desc: "表演舞台、工作坊、比赛和国际招待活动。",
+                zone6Title: "室内展览", zone6Desc: "创新技术展览、温室植物、智能农业和BCG经济模式。",
+                timelineTitle: "重要日期", timelineSubtitle: "Timeline",
+                phase1Title: "2026年中期", phase1Desc: "向参展方移交户外花园和室内展览场地，开始建设。",
+                phase2Title: "2026年9月1日", phase2Desc: "室内展览区开放，安装电力、水和ICT系统。",
+                phase3Title: "2026年10月20日", phase3Desc: "展览必须完成，进行安全检查。",
+                phase4Title: "2026年11月1日", phase4Desc: "正式开幕仪式，向公众开放134天。",
+                locationTitle: "展览地点", locationSubtitle: "Venue",
+                locationName: "农登湿地",
+                locationDesc: "农登湿地是泰国东北部重要的自然区域，生物多样性丰富。它是水生生物、候鸟和本土植物的栖息地，在水资源保持和防洪方面发挥着重要作用。",
+                locationAddress: "📍 泰国乌隆他尼府孟县古萨区农登湿地 邮政编码 41000",
+                locationDistance1: "距乌隆他尼市中心 9.6 公里",
+                locationDistance2: "距乌隆他尼国际机场 15 分钟",
+                locationDistance3: "距乌隆他尼火车站 15 分钟",
+                visitTitle: "参观信息", visitSubtitle: "Visitor Info",
+                visitOpen: "每日开放", visitDuration: "2026年11月1日 – 2027年3月14日",
+                visitTicket: "门票", visitTicketDesc: "票价将在活动开始前公布。参展国家享有门票折扣。",
+                visitTransport: "交通方式", visitTransportDesc: "私家车 / 公共汽车 / 火车 / 飞机抵达乌隆他尼国际机场",
+                visitAccommodation: "住宿", visitAccommodationDesc: "乌隆他尼及周边地区的酒店和住宿，每年接待超过490万游客。",
+                footerAbout: "2026年乌隆他尼国际园艺博览会是连接自然、文化与创新的全球平台，致力于可持续发展。",
+                footerLinks: "快速链接", footerLink1: "关于博览会", footerLink2: "展览区域", footerLink3: "画廊", footerLink4: "联系我们",
+                footerContact: "联系我们",
+                footerAddress: "国际园艺博览会办公室，农业司，帕凤裕庭路，乍都乍，曼谷 10900，泰国",
+                footerPhone: "电话: +66 (0)2 579 6162", footerEmail: "邮箱: interudonexpo2026@gmail.com",
+                footerWeb: "网站: udonthaniexpo2026.com",
+                footerCopy: "© 2026 乌隆他尼国际园艺博览会。保留所有权利。"
+            }
+        };
+
+        let currentLang = localStorage.getItem('preferredLang') || 'th';
+
+        function switchLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+            const data = translations[lang];
+            if (!data) return;
+            document.querySelectorAll('[data-lang-key]').forEach(function(el) {
+                const key = el.dataset.langKey;
+                if (data[key]) el.innerHTML = data[key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // Init on DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            switchLang(currentLang);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseFloat(el.dataset.count);
+                    const decimal = parseInt(el.dataset.decimal) || 0;
+                    const duration = 2000;
+                    const start = performance.now();
+                    function update(t) {
+                        const p = Math.min((t - start) / duration, 1);
+                        const ease = 1 - Math.pow(1 - p, 3);
+                        el.textContent = (target * ease).toFixed(decimal);
+                        if (p < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('[data-count]').forEach(function(el) { counterObserver.observe(el); });
+    </script>
+</body>
+</html>
